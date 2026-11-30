@@ -51,7 +51,7 @@ function reassignAction() {
     <fmt:message var="allitems" key="genapp.form.allitems" />
     <div class="col" id="${formName}_pagination_right" >
         <div class="row float-right">
-      <label><fmt:message key="genapp.form.itemsperpage" />:</label>
+      <label for="itemsPerPage"><fmt:message key="genapp.form.itemsperpage" />:</label>
       <form:select cssClass="input-small" cssStyle="width:4em;"  onchange="document.${formName}.submit()" path="itemsPerPage" >
         <c:forEach var="num" items="${__theFilterForm.allItemsPerPage}">
             <form:option value="${num}" label="${ (num == -1)? allitems : num}"/>                 

@@ -57,7 +57,7 @@
 				  </c:if>
 
 					<!-- Button to trigger modal -->
-				  <li><small><a href="#modalAjuda" role="button"
+				  <li><small><a class="linkAjudaPeu" href="#modalAjuda" role="button"
 						data-toggle="modal" data-target="#modalAjuda"><fmt:message key="ajuda.necessitau" /></a>
 					</small></li>
 			  </ul>

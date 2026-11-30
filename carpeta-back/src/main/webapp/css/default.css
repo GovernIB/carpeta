@@ -275,6 +275,9 @@ small {
     padding-bottom: 17px;	
 }
 .buttonList button { margin-left:0 !important; margin-bottom:10px;}
+.botoselecciolist {
+	color: white;
+}
 .filterLine .btn-toolbar {
 	margin-top:0;
 	margin-right:30px;

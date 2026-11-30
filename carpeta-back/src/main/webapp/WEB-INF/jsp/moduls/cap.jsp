@@ -22,7 +22,7 @@
 			<div class="logoGovern">
 				<a href="/carpetaback"> <img
 					src="<c:url value="/img/carpeta.png"/>"
-					alt="FundacioBit-Govern Digital" />
+					alt="IBDigital-Govern Digital" />
 				</a>
 			</div>
 			
@@ -30,7 +30,7 @@
 				<c:if test="${ pipella == 'adminentitat'}">
 					<sec:authorize access="hasRole('ROLE_ADMIN')">
 						<c:if test="${not empty loginInfo.entitat.logoCapBack}">
-						  <img src="<c:url value="${car:fileUrl(loginInfo.entitat.logoCapBack)}" />" alt="${loginInfo.entitat.logoCapBack.nom}" title="${loginInfo.entitat.codi}" />
+						  <img src="<c:url value="${car:fileUrl(loginInfo.entitat.logoCapBack)}" />" alt="${loginInfo.entitat.logoCapBack.nom}" />
 						</c:if>
 					</sec:authorize>
 				</c:if>
@@ -141,8 +141,9 @@
 
 					<button class="btn colorVerd dropdown-toggle" type="button"
 						id="dropdownMenu3" data-toggle="dropdown" aria-haspopup="true"
-						aria-expanded="false">
-						<i class="fas fa-ellipsis-v"></i>
+						aria-expanded="false" aria-label="Opcions">
+						<i class="fas fa-ellipsis-v" aria-hidden="true"></i>
+						<span class="sr-only">Opcions</span>
 					</button>
 					<div class="dropdown-menu  dropdown-menu-right"
 						aria-labelledby="dropdownMenu3" id="dropdownSubMenu3">

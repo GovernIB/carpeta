@@ -16,6 +16,13 @@ a:hover{
 	color: #000;
 	text-decoration: none;
 }
+.link-accessibilitat {
+	color: #0069d9;
+}
+.link-accessibilitat:hover,
+.link-accessibilitat:focus {
+	color: #000;
+}
 .p-3aplicacio{
 	padding: 3.5rem 1rem!important;
 }
@@ -90,6 +97,16 @@ footer .logoPeu img.logoAplicacio { width:150px; height:auto; margin-bottom:10px
 .buitContainer h5 { font-weight:600; }
 .buitContainer ul { list-style:none; }
 .buitContainer ul li:before { content: ">"; margin-right: 5px; margin-left: -15px; }
+
+/* Menú d'inici (arbre) amb contrast suficient (WCAG AA).
+Sobreescriu el blau #007bff (~4.0:1) per un blau més fosc accessible. */
+.tree a {
+	color: #0069d9;
+}
+.tree a:hover,
+.tree a:focus {
+	color: #000;
+}
 
 /* FI Estils generals */
 
@@ -300,6 +317,13 @@ footer .logoPeu img.logoAplicacio { width:150px; height:auto; margin-bottom:10px
 	padding-left: 0px;
 	padding-right: 0px;
 }
+/* El text d'usuari de la capçalera heretava un blanc translúcid de Bootstrap
+(navbar-dark) que no complia el contrast. Es força blanc pur perquè, sobre
+el verd corporatiu enfosquit, compleixi WCAG AA. */
+.menuGovern .subtitol,
+.menuGovern .subtitolMay {
+	color: #fff !important;
+}
 .menuGovern{
 	min-width: 400px;
 }
@@ -338,6 +362,16 @@ header .logoAplicacio img{
 }
 .minW0{
 	min-width: 0;
+}
+/* Sobreescriu el color per defecte de Bootstrap de .nav-link per millorar l'accessibilitat (contrast) */
+.nav-link{
+	color: rgb(0, 95, 255) !important;
+}
+.titol {
+	font-weight: bold;
+}
+.subtitolMay {
+	font-weight: bold;
 }
 /* FI Cap�alera */
 
@@ -418,6 +452,23 @@ a.dropdown-item.mobil:hover{
 /* FI Suport */
 
 /* Peu */
+/* Text informatiu del peu amb contrast suficient (WCAG AA).
+Sobreescriu el gris clar (#999 -> 3.97:1) heretat de Bootstrap. */
+#footer small,
+#footer small i,
+#footer small span {
+	color: #595959;
+}
+
+/* Tots els enllaços del peu amb contrast suficient (WCAG AA) */
+#footer a {
+	color: #0069d9;
+}
+#footer a:hover,
+#footer a:focus {
+	color: #000;
+}
+
 .opcionsPeu li::before {
 	content: "\0000a0\0000a0|\0000a0\0000a0";
 }
