@@ -7,11 +7,11 @@
 	<div class="row mr-auto ml-3 mr-3 peuResponsive">
 		<!-- Esquerra -->
 		<div class="col-4 pt-2 elementPeuResponsive">
-			<strong class="font-weight-bold h6">
+			<b>
 				${version.projectName}
 				v${version.version}<%=Configuracio.isCAIB() ? "-caib" : ""%>
 		    
-			</strong> <br/>
+			</b> <br/>
 			<small>
 			Build: ${version.buildTime} <br /> JDK:
 			${version.jdkVersion} <br />
@@ -33,7 +33,7 @@
 
 			<a styleClass="text-dark linkPeu" href="<c:url value="/mapaweb"/>"> <fmt:message
 					key="labels.mapaweb" />
-			</a><br /> <a styleClass="text-dark linkPeu" href="<c:url value="/accessibilitat"/>">
+			</a><br /> <a styleClass="text-dark linkPeu" href="<c:url value="/public/accessibilitat"/>">
 				<fmt:message key="labels.accessibilitat" />
 			</a><br /> <a styleClass="text-dark linkPeu" href="<c:url value="/protecciodades"/>">
 				<fmt:message key="labels.protecciodades" />
