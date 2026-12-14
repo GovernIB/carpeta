@@ -25,70 +25,108 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.LOGID)}">
-          <td>
+        <td>
           ${logCarpeta.logID}
+             <c:if test="${empty logCarpeta.logID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.DESCRIPCIO)}">
-          <td>
+        <td>
           ${logCarpeta.descripcio}
+             <c:if test="${empty logCarpeta.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.TIPUS)}">
-          <td>
+        <td>
           <c:set var="tmp">${logCarpeta.tipus}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForTipus[tmp]}
           </c:if>
+             <c:if test="${empty logCarpeta.tipus}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.ESTAT)}">
-          <td>
+        <td>
           <c:set var="tmp">${logCarpeta.estat}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForEstat[tmp]}
           </c:if>
+             <c:if test="${empty logCarpeta.estat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.PLUGINID)}">
-          <td>
+        <td>
           <c:set var="tmp">${logCarpeta.pluginID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForPluginID[tmp]}
           </c:if>
+             <c:if test="${empty logCarpeta.pluginID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.ENTITATCODI)}">
-          <td>
+        <td>
           ${logCarpeta.entitatCodi}
+             <c:if test="${empty logCarpeta.entitatCodi}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.TEMPS)}">
-          <td>
+        <td>
           ${logCarpeta.temps}
+             <c:if test="${empty logCarpeta.temps}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.DATAINICI)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${logCarpeta.dataInici}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${logCarpeta.dataInici}" />
+             <c:if test="${empty logCarpeta.dataInici}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.PETICIO)}">
-          <td>
+        <td>
           ${logCarpeta.peticio}
+             <c:if test="${empty logCarpeta.peticio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.ERROR)}">
-          <td>
+        <td>
           ${logCarpeta.error}
+             <c:if test="${empty logCarpeta.error}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.EXCEPCIO)}">
-          <td>
+        <td>
           ${logCarpeta.excepcio}
+             <c:if test="${empty logCarpeta.excepcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,LogCarpetaFields.IDSESSIO)}">
-          <td>
+        <td>
           ${logCarpeta.idSessio}
+             <c:if test="${empty logCarpeta.idSessio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

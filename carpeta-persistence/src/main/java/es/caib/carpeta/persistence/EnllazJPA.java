@@ -57,8 +57,8 @@ public class EnllazJPA implements Enllaz {
     @Column(name="actiu",nullable = false,length = 1)
     boolean actiu = true;
 
-    @org.hibernate.annotations.ColumnDefault("1")
     @Column(name="ordre",nullable = false,length = 10)
+    @org.hibernate.annotations.ColumnDefault("1")
     int ordre = 1;
 
 

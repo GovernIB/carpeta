@@ -56,8 +56,8 @@ public class SeccioJPA implements Seccio {
     @Column(name="entitatid",nullable = false,length = 19)
     long entitatID;
 
-    @org.hibernate.annotations.ColumnDefault("1")
     @Column(name="ordre",nullable = false,length = 10)
+    @org.hibernate.annotations.ColumnDefault("1")
     int ordre = 1;
 
 

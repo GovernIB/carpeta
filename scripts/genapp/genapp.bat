@@ -21,6 +21,6 @@ IF %jver% LSS 11 (
   echo Java version is too low, echo at least 11 is needed
   exit /b 1
 ) ELSE (
-  set MAVEN_OPTS=-Dfile.encoding=UTF-8
+  set MAVEN_OPTS=-Dfile.encoding=UTF-8 -Dgenapp_run=true
   call mvn exec:java
 )

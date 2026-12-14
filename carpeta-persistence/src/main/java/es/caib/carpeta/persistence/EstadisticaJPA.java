@@ -30,8 +30,8 @@ public class EstadisticaJPA implements Estadistica {
     @Column(name="dataestadistica",nullable = false,length = 29,precision = 6)
     java.sql.Timestamp dataEstadistica;
 
-    @org.hibernate.annotations.ColumnDefault("0")
     @Column(name="comptador",nullable = false,length = 10)
+    @org.hibernate.annotations.ColumnDefault("0")
     int comptador = 0;
 
     @Column(name="pluginid",length = 19)

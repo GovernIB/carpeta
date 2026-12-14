@@ -286,11 +286,6 @@
         
     </profiles>
 	
-	
-	
-	
-	
-	
 	<build>
 		<!-- El nom del EAR sempre és el nom del projecte d'acord amb un 4.2 de l'Estàndard CAIB -->
 		<finalName>${project.parent.artifactId}</finalName>

@@ -25,55 +25,79 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,NotificacioAppFields.NOTIFICACIOAPPID)}">
-          <td>
+        <td>
           ${notificacioApp.notificacioAppID}
+             <c:if test="${empty notificacioApp.notificacioAppID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,NotificacioAppFields.CODI)}">
-          <td>
+        <td>
           ${notificacioApp.codi}
+             <c:if test="${empty notificacioApp.codi}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,NotificacioAppFields.TITOLID)}">
-          <td>
+        <td>
           <c:set var="tmp">${notificacioApp.titolID}</c:set>
           <c:if test="${not empty tmp}">
           ${notificacioApp.titol.traduccions[lang].valor}
           </c:if>
+             <c:if test="${empty notificacioApp.titol}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,NotificacioAppFields.MISSATGEID)}">
-          <td>
+        <td>
           <c:set var="tmp">${notificacioApp.missatgeID}</c:set>
           <c:if test="${not empty tmp}">
           ${notificacioApp.missatge.traduccions[lang].valor}
           </c:if>
+             <c:if test="${empty notificacioApp.missatge}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,NotificacioAppFields.FRONTPLUGINID)}">
-          <td>
+        <td>
           <c:set var="tmp">${notificacioApp.frontPluginID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfPluginForFrontPluginID[tmp]}
           </c:if>
+             <c:if test="${empty notificacioApp.frontPluginID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,NotificacioAppFields.AJUDA)}">
-          <td>
+        <td>
           ${notificacioApp.ajuda}
+             <c:if test="${empty notificacioApp.ajuda}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,NotificacioAppFields.ACTIVA)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${notificacioApp.activa?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${notificacioApp.activa?'success':'error'}.png"/>" alt="${notificacioApp.activa}" >
+             <c:if test="${empty notificacioApp.activa}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,NotificacioAppFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${notificacioApp.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty notificacioApp.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

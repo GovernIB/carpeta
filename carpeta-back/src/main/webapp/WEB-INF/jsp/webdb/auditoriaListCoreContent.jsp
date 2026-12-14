@@ -25,37 +25,57 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AuditoriaFields.AUDITORIAID)}">
-          <td>
+        <td>
           ${auditoria.auditoriaID}
+             <c:if test="${empty auditoria.auditoriaID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AuditoriaFields.TIPUS)}">
-          <td>
+        <td>
           <c:set var="tmp">${auditoria.tipus}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForTipus[tmp]}
           </c:if>
+             <c:if test="${empty auditoria.tipus}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AuditoriaFields.OBJECTE)}">
-          <td>
+        <td>
           ${auditoria.objecte}
+             <c:if test="${empty auditoria.objecte}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AuditoriaFields.DATAAUDIT)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${auditoria.dataAudit}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${auditoria.dataAudit}" />
+             <c:if test="${empty auditoria.dataAudit}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AuditoriaFields.USERNAME)}">
-          <td>
+        <td>
           ${auditoria.username}
+             <c:if test="${empty auditoria.username}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AuditoriaFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${auditoria.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty auditoria.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

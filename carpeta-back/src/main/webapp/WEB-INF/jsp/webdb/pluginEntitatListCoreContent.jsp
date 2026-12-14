@@ -25,42 +25,60 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginEntitatFields.PLUGINENTITATID)}">
-          <td>
+        <td>
           ${pluginEntitat.pluginEntitatID}
+             <c:if test="${empty pluginEntitat.pluginEntitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginEntitatFields.PLUGINID)}">
-          <td>
+        <td>
           <c:set var="tmp">${pluginEntitat.pluginID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfPluginForPluginID[tmp]}
           </c:if>
+             <c:if test="${empty pluginEntitat.pluginID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginEntitatFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${pluginEntitat.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty pluginEntitat.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginEntitatFields.ACTIU)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${pluginEntitat.actiu?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${pluginEntitat.actiu?'success':'error'}.png"/>" alt="${pluginEntitat.actiu}" >
+             <c:if test="${empty pluginEntitat.actiu}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginEntitatFields.SECCIOID)}">
-          <td>
+        <td>
           <c:set var="tmp">${pluginEntitat.seccioID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfSeccioForSeccioID[tmp]}
           </c:if>
+             <c:if test="${empty pluginEntitat.seccioID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginEntitatFields.ORDRE)}">
-          <td>
+        <td>
           ${pluginEntitat.ordre}
+             <c:if test="${empty pluginEntitat.ordre}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

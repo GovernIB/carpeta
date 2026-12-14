@@ -1,24 +1,28 @@
 <%-- ========= FITXER AUTOGENERAT - NO MODIFICAR !!!!! --%>
 <%@ include file="/WEB-INF/jsp/moduls/includes.jsp"%>
 
-<label style="font-size: 1.25rem;font-weight: bold;">
+<span class="llistaformularititol">
   <c:if test="${not empty __theFilterForm.titleCode}">
       <fmt:message key="${__theFilterForm.titleCode}">
         <fmt:param value="${__theFilterForm.titleParam}" />
       </fmt:message>
   </c:if>
   <c:if test="${empty __theFilterForm.titleCode}">
-    <fmt:message key="genapp.listtitle">
-      <fmt:param value="${entitynameplural}"/>
-    </fmt:message>
+      <c:set var="keyTitle" value="genapp.listtitle" />
+      <c:if test="${fn:startsWith(fn:toLowerCase(entitynameplural), 'a') or fn:startsWith(fn:toLowerCase(entitynameplural), 'e') or fn:startsWith(fn:toLowerCase(entitynameplural), 'i') or fn:startsWith(fn:toLowerCase(entitynameplural), 'o') or fn:startsWith(fn:toLowerCase(entitynameplural), 'u') or fn:startsWith(fn:toLowerCase(entitynameplural), 'h')}">
+        <c:set var="keyTitle" value="genapp.listtitle2" />
+      </c:if>
+      <fmt:message key="${keyTitle}">
+          <fmt:param value="${entitynameplural}"/>
+      </fmt:message>
   </c:if>
-  </label>
+</span>
 
-      <%-- AGRUPAR PER BOTO - INICI  --%>
+  <%-- AGRUPAR PER BOTO - INICI  --%>
   <c:if test="${fn:length(groupby_items) > 0}">
       <c:set var="displayGroupBut" value="${__theFilterForm.visibleGroupBy?'display:none;':''}" />
       <a id="GroupButton" style="${displayGroupBut}" title="<fmt:message key="genapp.form.groupby"/>" onclick="document.getElementById('GroupDiv').style.display = 'inherit'; document.getElementById('GroupButton').style.display = 'none';" class="btn btn-sm btn-secondary" role="button" data-toggle="modal">
-         <img src="<c:url value="/img/treeicon.png"/>"/>
+         <img alt="Tree" src="<c:url value="/img/treeicon.png"/>"/>
       </a>
   </c:if>
       <%-- AGRUPAR PER BOTO - FINAL  --%>
@@ -43,7 +47,7 @@
     </c:if>
       <%-- BOTO DE ESBORRAT MULTIPLE  --%>
     <c:if test="${__theFilterForm.deleteSelectedButtonVisible && __theFilterForm.visibleMultipleSelection && not empty enllazItems}">
-      <a class="btn btn-danger btn-sm float-right botoselecciolist" style="" href="#myModal"
+      <a class="btn btn-danger btn-sm float-right botoselecciolist" style="" href="javascript:void(0);"
         onclick="openModalSubmit('<c:url value="${contexte}/deleteSelected"/>','show', 'enllaz');"
         title="<fmt:message key="genapp.delete"/>">
         <i class="fas fa-trash icon-white"></i>
@@ -57,9 +61,16 @@
         <c:url var="thehref" value="${thelink}"/>
         <c:url var="thelink" value=""/>
       </c:if>
-<a class="btn btn-sm <c:out value="${button.style}" /> float-right botoselecciolist" style=""  href="${thehref}" onclick="${thelink}" title="<fmt:message key="${button.codeText}"/>">
-         <i class="${button.icon}"></i>
-         <fmt:message key="${button.codeText}"/>
+<a class="btn btn-sm ${button.style.style} float-right botoselecciolist" href="${thehref}" onclick="${thelink}" title="<fmt:message key="${button.codeText}"/>">
+         <i class="${button.icon} ${(button.style.style eq 'btn-warning' or button.style.style eq 'btn-light')?'':' icon-white'}"></i>
+         <c:choose>
+             <c:when test="${fn:startsWith(button.codeText,'=')}">
+               <c:out	 value="${fn:substringAfter(button.codeText, '=')}" escapeXml="false" />
+             </c:when>
+             <c:otherwise>
+               <fmt:message key="${button.codeText}"/>
+             </c:otherwise>
+         </c:choose>
       </a>
     </c:forEach>
   

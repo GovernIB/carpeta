@@ -25,61 +25,99 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.CIUTADAID)}">
-          <td>
+        <td>
           ${ciutada.ciutadaID}
+             <c:if test="${empty ciutada.ciutadaID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.NIF)}">
-          <td>
+        <td>
           ${ciutada.nif}
+             <c:if test="${empty ciutada.nif}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.LLINATGE1)}">
-          <td>
+        <td>
           ${ciutada.llinatge1}
+             <c:if test="${empty ciutada.llinatge1}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.LLINATGE2)}">
-          <td>
+        <td>
           ${ciutada.llinatge2}
+             <c:if test="${empty ciutada.llinatge2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.NOM)}">
-          <td>
+        <td>
           ${ciutada.nom}
+             <c:if test="${empty ciutada.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.EMPRESA)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${ciutada.empresa?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${ciutada.empresa?'success':'error'}.png"/>" alt="${ciutada.empresa}" >
+             <c:if test="${empty ciutada.empresa}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.REPRESENTANTNIF)}">
-          <td>
+        <td>
           ${ciutada.representantNif}
+             <c:if test="${empty ciutada.representantNif}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.REPRESENTANTLLINATGE1)}">
-          <td>
+        <td>
           ${ciutada.representantLlinatge1}
+             <c:if test="${empty ciutada.representantLlinatge1}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.REPRESENTANTLLINATGE2)}">
-          <td>
+        <td>
           ${ciutada.representantLlinatge2}
+             <c:if test="${empty ciutada.representantLlinatge2}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.REPRESENTANTNOM)}">
-          <td>
+        <td>
           ${ciutada.representantNom}
+             <c:if test="${empty ciutada.representantNom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.DATACREACIO)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${ciutada.dataCreacio}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${ciutada.dataCreacio}" />
+             <c:if test="${empty ciutada.dataCreacio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,CiutadaFields.MOBILEID)}">
-          <td>
+        <td>
           ${ciutada.mobileId}
+             <c:if test="${empty ciutada.mobileId}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

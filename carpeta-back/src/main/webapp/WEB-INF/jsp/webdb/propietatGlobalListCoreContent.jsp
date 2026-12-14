@@ -25,31 +25,46 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PropietatGlobalFields.PROPIETAGLOBALID)}">
-          <td>
+        <td>
           ${propietatGlobal.propietaGlobalID}
+             <c:if test="${empty propietatGlobal.propietaGlobalID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PropietatGlobalFields.CODI)}">
-          <td>
+        <td>
           ${propietatGlobal.codi}
+             <c:if test="${empty propietatGlobal.codi}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PropietatGlobalFields.VALUE)}">
-          <td>
+        <td>
           ${propietatGlobal.value}
+             <c:if test="${empty propietatGlobal.value}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PropietatGlobalFields.DESCRIPCIO)}">
-          <td>
+        <td>
           ${propietatGlobal.descripcio}
+             <c:if test="${empty propietatGlobal.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PropietatGlobalFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${propietatGlobal.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty propietatGlobal.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

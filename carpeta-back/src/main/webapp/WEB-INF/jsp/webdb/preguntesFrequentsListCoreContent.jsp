@@ -25,39 +25,57 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PreguntesFrequentsFields.PREGUNTESFREQUENTSID)}">
-          <td>
+        <td>
           ${preguntesFrequents.preguntesFrequentsID}
+             <c:if test="${empty preguntesFrequents.preguntesFrequentsID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PreguntesFrequentsFields.ENUNCIATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${preguntesFrequents.enunciatID}</c:set>
           <c:if test="${not empty tmp}">
           ${preguntesFrequents.enunciat.traduccions[lang].valor}
           </c:if>
+             <c:if test="${empty preguntesFrequents.enunciat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PreguntesFrequentsFields.ORDRE)}">
-          <td>
+        <td>
           ${preguntesFrequents.ordre}
+             <c:if test="${empty preguntesFrequents.ordre}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PreguntesFrequentsFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${preguntesFrequents.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty preguntesFrequents.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PreguntesFrequentsFields.RESPOSTACA)}">
-          <td>
+        <td>
           ${preguntesFrequents.RespostaCa}
+             <c:if test="${empty preguntesFrequents.RespostaCa}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PreguntesFrequentsFields.RESPOSTAES)}">
-          <td>
+        <td>
           ${preguntesFrequents.RespostaEs}
+             <c:if test="${empty preguntesFrequents.RespostaEs}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

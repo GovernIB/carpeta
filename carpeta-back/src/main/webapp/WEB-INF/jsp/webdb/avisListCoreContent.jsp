@@ -25,54 +25,82 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AvisFields.AVISID)}">
-          <td>
+        <td>
           ${avis.avisID}
+             <c:if test="${empty avis.avisID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AvisFields.DESCRIPCIOID)}">
-          <td>
+        <td>
           <c:set var="tmp">${avis.descripcioID}</c:set>
           <c:if test="${not empty tmp}">
           ${avis.descripcio.traduccions[lang].valor}
           </c:if>
+             <c:if test="${empty avis.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AvisFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${avis.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty avis.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AvisFields.DATAINICI)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${avis.dataInici}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${avis.dataInici}" />
+             <c:if test="${empty avis.dataInici}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AvisFields.DATAFI)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${avis.dataFi}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${avis.dataFi}" />
+             <c:if test="${empty avis.dataFi}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AvisFields.TIPUS)}">
-          <td>
+        <td>
           <c:set var="tmp">${avis.tipus}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForTipus[tmp]}
           </c:if>
+             <c:if test="${empty avis.tipus}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AvisFields.GRAVETAT)}">
-          <td>
+        <td>
           <c:set var="tmp">${avis.gravetat}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForGravetat[tmp]}
           </c:if>
+             <c:if test="${empty avis.gravetat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AvisFields.PLUGINFRONTID)}">
-          <td>
+        <td>
           <c:set var="tmp">${avis.pluginFrontID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfPluginForPluginFrontID[tmp]}
           </c:if>
+             <c:if test="${empty avis.pluginFrontID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

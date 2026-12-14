@@ -25,85 +25,132 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.ACCESID)}">
-          <td>
+        <td>
           ${acces.accesID}
+             <c:if test="${empty acces.accesID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.TIPUS)}">
-          <td>
+        <td>
           <c:set var="tmp">${acces.tipus}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForTipus[tmp]}
           </c:if>
+             <c:if test="${empty acces.tipus}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.NOM)}">
-          <td>
+        <td>
           ${acces.nom}
+             <c:if test="${empty acces.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.LLINATGES)}">
-          <td>
+        <td>
           ${acces.llinatges}
+             <c:if test="${empty acces.llinatges}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.NIF)}">
-          <td>
+        <td>
           ${acces.nif}
+             <c:if test="${empty acces.nif}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.IP)}">
-          <td>
+        <td>
           ${acces.ip}
+             <c:if test="${empty acces.ip}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.PROVEIDORIDENTITAT)}">
-          <td>
+        <td>
           ${acces.proveidorIdentitat}
+             <c:if test="${empty acces.proveidorIdentitat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.METODEAUTENTICACIO)}">
-          <td>
+        <td>
           ${acces.metodeAutenticacio}
+             <c:if test="${empty acces.metodeAutenticacio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.QAA)}">
-          <td>
+        <td>
           ${acces.qaa}
+             <c:if test="${empty acces.qaa}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.DATAACCES)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${acces.dataAcces}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${acces.dataAcces}" />
+             <c:if test="${empty acces.dataAcces}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.PLUGINID)}">
-          <td>
+        <td>
           <c:set var="tmp">${acces.pluginID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForPluginID[tmp]}
           </c:if>
+             <c:if test="${empty acces.pluginID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${acces.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty acces.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.IDIOMA)}">
-          <td>
+        <td>
           ${acces.idioma}
+             <c:if test="${empty acces.idioma}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.RESULTAT)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${acces.resultat?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${acces.resultat?'success':'error'}.png"/>" alt="${acces.resultat}" >
+             <c:if test="${empty acces.resultat}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,AccesFields.IDSESSIO)}">
-          <td>
+        <td>
           ${acces.idsessio}
+             <c:if test="${empty acces.idsessio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

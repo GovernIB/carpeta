@@ -25,75 +25,108 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.PLUGINID)}">
-          <td>
+        <td>
           ${plugin.pluginID}
+             <c:if test="${empty plugin.pluginID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.NOMID)}">
-          <td>
+        <td>
           <c:set var="tmp">${plugin.nomID}</c:set>
           <c:if test="${not empty tmp}">
           ${plugin.nom.traduccions[lang].valor}
           </c:if>
+             <c:if test="${empty plugin.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.DESCRIPCIOID)}">
-          <td>
+        <td>
           <c:set var="tmp">${plugin.descripcioID}</c:set>
           <c:if test="${not empty tmp}">
           ${plugin.descripcio.traduccions[lang].valor}
           </c:if>
+             <c:if test="${empty plugin.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.TITOLLLARGID)}">
-          <td>
+        <td>
           <c:set var="tmp">${plugin.titolLlargID}</c:set>
           <c:if test="${not empty tmp}">
           ${plugin.titolLlarg.traduccions[lang].valor}
           </c:if>
+             <c:if test="${empty plugin.titolLlarg}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.SUBTITOLLLARGID)}">
-          <td>
+        <td>
           <c:set var="tmp">${plugin.subtitolLlargID}</c:set>
           <c:if test="${not empty tmp}">
           ${plugin.subtitolLlarg.traduccions[lang].valor}
           </c:if>
+             <c:if test="${empty plugin.subtitolLlarg}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.CONTEXT)}">
-          <td>
+        <td>
           ${plugin.context}
+             <c:if test="${empty plugin.context}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.LOGOID)}">
-          <td>
+        <td>
             <c:if test="${not empty plugin.logo}">
               <a target="_blank" href="<c:url value="${car:fileUrl(plugin.logo)}"/>">${plugin.logo.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty plugin.logo}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.CLASSE)}">
-          <td>
+        <td>
           ${plugin.classe}
+             <c:if test="${empty plugin.classe}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.PROPIETATS)}">
-          <td>
+        <td>
           ${plugin.propietats}
+             <c:if test="${empty plugin.propietats}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.ACTIU)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${plugin.actiu?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${plugin.actiu?'success':'error'}.png"/>" alt="${plugin.actiu}" >
+             <c:if test="${empty plugin.actiu}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,PluginFields.TIPUS)}">
-          <td>
+        <td>
           <c:set var="tmp">${plugin.tipus}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForTipus[tmp]}
           </c:if>
+             <c:if test="${empty plugin.tipus}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

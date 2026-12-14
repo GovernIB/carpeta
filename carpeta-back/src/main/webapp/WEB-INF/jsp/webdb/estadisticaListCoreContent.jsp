@@ -25,40 +25,60 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EstadisticaFields.ESTADISTICAID)}">
-          <td>
+        <td>
           ${estadistica.estadisticaID}
+             <c:if test="${empty estadistica.estadisticaID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EstadisticaFields.TIPUS)}">
-          <td>
+        <td>
           <c:set var="tmp">${estadistica.tipus}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForTipus[tmp]}
           </c:if>
+             <c:if test="${empty estadistica.tipus}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EstadisticaFields.DATAESTADISTICA)}">
-          <td> <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${estadistica.dataEstadistica}" /></td>
+        <td>
+          <fmt:formatDate pattern="${gen:getDateTimePattern()}" value="${estadistica.dataEstadistica}" />
+             <c:if test="${empty estadistica.dataEstadistica}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EstadisticaFields.COMPTADOR)}">
-          <td>
+        <td>
           ${estadistica.comptador}
+             <c:if test="${empty estadistica.comptador}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EstadisticaFields.PLUGINID)}">
-          <td>
+        <td>
           <c:set var="tmp">${estadistica.pluginID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForPluginID[tmp]}
           </c:if>
+             <c:if test="${empty estadistica.pluginID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,EstadisticaFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${estadistica.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty estadistica.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

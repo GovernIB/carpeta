@@ -25,62 +25,89 @@
 
 
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,SeccioFields.SECCIOID)}">
-          <td>
+        <td>
           ${seccio.seccioID}
+             <c:if test="${empty seccio.seccioID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,SeccioFields.NOMID)}">
-          <td>
+        <td>
           <c:set var="tmp">${seccio.nomID}</c:set>
           <c:if test="${not empty tmp}">
           ${seccio.nom.traduccions[lang].valor}
           </c:if>
+             <c:if test="${empty seccio.nom}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,SeccioFields.DESCRIPCIOID)}">
-          <td>
+        <td>
           <c:set var="tmp">${seccio.descripcioID}</c:set>
           <c:if test="${not empty tmp}">
           ${seccio.descripcio.traduccions[lang].valor}
           </c:if>
+             <c:if test="${empty seccio.descripcio}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,SeccioFields.CONTEXTE)}">
-          <td>
+        <td>
           ${seccio.contexte}
+             <c:if test="${empty seccio.contexte}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,SeccioFields.ACTIVA)}">
-          <td>
-            <img height="18" width="18" src="<c:url value="/img/icn_alert_${seccio.activa?'success':'error'}.png"/>">
+        <td>
+            <img height="18" width="18" src="<c:url value="/img/icn_alert_${seccio.activa?'success':'error'}.png"/>" alt="${seccio.activa}" >
+             <c:if test="${empty seccio.activa}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,SeccioFields.ICONAID)}">
-          <td>
+        <td>
             <c:if test="${not empty seccio.icona}">
               <a target="_blank" href="<c:url value="${car:fileUrl(seccio.icona)}"/>">${seccio.icona.nom}</a>
             </c:if>
-           </td>
+             <c:if test="${empty seccio.icona}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
+          </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,SeccioFields.SECCIOPAREID)}">
-          <td>
+        <td>
           <c:set var="tmp">${seccio.seccioPareID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfValuesForSeccioPareID[tmp]}
           </c:if>
+             <c:if test="${empty seccio.seccioPareID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,SeccioFields.ENTITATID)}">
-          <td>
+        <td>
           <c:set var="tmp">${seccio.entitatID}</c:set>
           <c:if test="${not empty tmp}">
           ${__theFilterForm.mapOfEntitatForEntitatID[tmp]}
           </c:if>
+             <c:if test="${empty seccio.entitatID}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
         <c:if test="${!gen:contains(__theFilterForm.hiddenFields,SeccioFields.ORDRE)}">
-          <td>
+        <td>
           ${seccio.ordre}
+             <c:if test="${empty seccio.ordre}">
+             <span aria-hidden="true">&nbsp;</span><span class="sr-only">Sense valor</span>
+             </c:if>
           </td>
         </c:if>
 

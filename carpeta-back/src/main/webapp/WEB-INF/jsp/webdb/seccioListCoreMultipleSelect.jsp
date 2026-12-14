@@ -1,8 +1,8 @@
       <%--  CHECK DE SELECCIO MULTIPLE  --%>
       <c:if test="${__theFilterForm.visibleMultipleSelection}">
-      <td>
-       <form:checkbox path="selectedItems" value="${seccio.seccioID}"/>
-       &nbsp;
-      </td>
+        <th>
+        <form:checkbox path="selectedItems" aria-label="Seleccionar" value="${seccio.seccioID}"/>
+            <span class="sr-only">Seleccionar fila</span>
+        </th>
       </c:if>
 
