@@ -40,7 +40,7 @@ interface Tramit {
   pendiente: string;
   numero: string;
   url: string;
-  versionSistra: string;
+  origen: string;
   mostraModal: boolean;
   tipo: string;
   estat: string;
@@ -172,7 +172,7 @@ class Sistra extends React.Component<SistraProps, SistraState> {
   processarTramits(data: any[]): Tramit[] {
     let tramits: Tramit[] = [];
 
-    data.map(({ descripcionTramite, fechaInicio, pendiente, numero, url, versionSistra, mostraModal, tipo }, i) => {
+    data.map(({ descripcionTramite, fechaInicio, pendiente, numero, url, origen, mostraModal, tipo }, i) => {
       {
         let nouTramit: Tramit = {
           index: i + 1,
@@ -181,7 +181,7 @@ class Sistra extends React.Component<SistraProps, SistraState> {
           pendiente: pendiente,
           numero: numero,
           url: url,
-          versionSistra: versionSistra,
+          origen: origen,
           mostraModal: mostraModal,
           tipo: tipo,
           estat: this.estatTramit(pendiente, mostraModal, tipo, numero),

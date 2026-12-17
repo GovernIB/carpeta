@@ -13,4 +13,9 @@
         "url": "./openapi_echosecuritzat.json",
         "name": "Echo Securitzat"
     }
+,
+    {
+        "url": "./openapi_gestib.json",
+        "name": "GestIB"
+    }
 ]

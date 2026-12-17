@@ -1,0 +1,167 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "API REST de consulta de tràmits de GestIB",
+    "description" : "Contracte de consulta de tràmits de GestIB. Aquesta implementació de Carpeta retorna les mateixes dades fictícies per a qualsevol NIF, únicament per a proves.",
+    "contact" : {
+      "name" : "Departament de Govern Digital a la Fundació Bit",
+      "url" : "https://governdigital.fundaciobit.org",
+      "email" : "governdigital.carpeta@fundaciobit.org"
+    },
+    "license" : {
+      "name" : "European Union Public Licence (EUPL v1.2)",
+      "url" : "https://joinup.ec.europa.eu/sites/default/files/custom-page/attachment/eupl_v1.2_es.pdf"
+    },
+    "version" : "1.0.0"
+  },
+  "servers" : [ {
+    "url" : "../../carpetaapi/externa",
+    "variables" : { }
+  }, {
+    "url" : "http://localhost:8080/carpetaapi/externa",
+    "variables" : { }
+  }, {
+    "url" : "https://dev.caib.es/carpetaapi/externa",
+    "variables" : { }
+  }, {
+    "url" : "https://proves.caib.es/carpetaapi/externa",
+    "variables" : { }
+  }, {
+    "url" : "https://se.caib.es/carpetaapi/externa",
+    "variables" : { }
+  }, {
+    "url" : "https://www.caib.es/carpetaapi/externa",
+    "variables" : { }
+  } ],
+  "tags" : [ {
+    "name" : "GestIB",
+    "description" : "Consulta de tràmits de GestIB"
+  } ],
+  "paths" : {
+    "/secure/gestib/tramits" : {
+      "get" : {
+        "tags" : [ "GestIB" ],
+        "summary" : "Consulta els tràmits d'una persona a GestIB.",
+        "operationId" : "consultarTramits",
+        "parameters" : [ {
+          "name" : "nif",
+          "in" : "query",
+          "description" : "DNI/NIF de la persona titular dels tràmits.",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "example" : "99999999X"
+        }, {
+          "name" : "dataInici",
+          "in" : "query",
+          "description" : "Data inicial inclusiva, en format ISO 8601 (yyyy-MM-dd).",
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "example" : "2026-01-01"
+        }, {
+          "name" : "dataFi",
+          "in" : "query",
+          "description" : "Data final inclusiva, en format ISO 8601 (yyyy-MM-dd).",
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "example" : "2026-12-31"
+        }, {
+          "name" : "estat",
+          "in" : "query",
+          "description" : "A: tots, N: pendents, S: finalitzats.",
+          "schema" : {
+            "type" : "string",
+            "default" : "A",
+            "enum" : [ "A", "N", "S" ]
+          },
+          "example" : "A"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Tràmits trobats.",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TramitGestib"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Paràmetres incorrectes."
+          },
+          "401" : {
+            "description" : "No autenticat."
+          },
+          "403" : {
+            "description" : "No autoritzat."
+          },
+          "500" : {
+            "description" : "Error intern de servidor."
+          }
+        },
+        "security" : [ {
+          "BasicAuth" : [ ]
+        } ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "TramitGestib" : {
+        "required" : [ "dataInici", "dataUltimAcces", "descripcio", "id", "pendent" ],
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : "Identificador únic del tràmit.",
+            "example" : "GESTIB-2026-001"
+          },
+          "descripcio" : {
+            "type" : "string",
+            "description" : "Descripció del tràmit.",
+            "example" : "Sol·licitud de prova GestIB"
+          },
+          "dataInici" : {
+            "type" : "string",
+            "description" : "Data d'inici del tràmit.",
+            "format" : "date-time"
+          },
+          "dataUltimAcces" : {
+            "type" : "string",
+            "description" : "Data de darrer accés al tràmit.",
+            "format" : "date-time"
+          },
+          "pendent" : {
+            "type" : "boolean",
+            "description" : "Indica si el tràmit encara està pendent.",
+            "example" : true
+          },
+          "url" : {
+            "type" : "string",
+            "description" : "Adreça per accedir al tràmit."
+          },
+          "numeroRegistre" : {
+            "type" : "string",
+            "description" : "Número de registre, si el tràmit ja s'ha registrat."
+          }
+        },
+        "description" : "Tràmit consultat a GestIB."
+      }
+    },
+    "securitySchemes" : {
+      "BasicAuth" : {
+        "type" : "http",
+        "scheme" : "basic"
+      }
+    }
+  }
+}

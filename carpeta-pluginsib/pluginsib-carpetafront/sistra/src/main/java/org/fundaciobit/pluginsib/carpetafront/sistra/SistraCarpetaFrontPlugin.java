@@ -3,10 +3,13 @@ package org.fundaciobit.pluginsib.carpetafront.sistra;
 import es.caib.carpeta.commons.utils.BasicAuthenticator;
 import es.caib.carpeta.commons.utils.Configuracio;
 import es.caib.carpeta.commons.utils.DateUtils;
+import es.caib.carpeta.api.externa.client.gestib.v1.api.GestibApi;
+import es.caib.carpeta.api.externa.client.gestib.v1.model.TramitGestib;
 import es.caib.carpeta.pluginsib.carpetafront.api.BasicServiceInformation;
 import es.caib.carpeta.pluginsib.carpetafront.api.FileInfo;
 import es.caib.carpeta.pluginsib.carpetafront.api.IListenerLogCarpeta;
 import es.caib.carpeta.pluginsib.carpetafront.api.TitlesInfo;
+import es.caib.carpeta.pluginsib.carpetafront.api.TramitCarpeta;
 import es.caib.carpeta.pluginsib.carpetafront.api.UserData;
 import es.caib.carpeta.pluginsib.carpetafront.api.UserDataRepresentative;
 import es.caib.sistramit.rest.api.externa.v1.RFiltroTramitePersistencia;
@@ -68,6 +71,7 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
     public static final String SISTRA_PROPERTY_BASE = CARPETAFRONT_PROPERTY_BASE + "sistra.";
     public static final String SISTRA1_PROPERTY_BASE = CARPETAFRONT_PROPERTY_BASE + "sistra1.";
     public static final String SISTRA2_PROPERTY_BASE = CARPETAFRONT_PROPERTY_BASE + "sistra2.";
+    public static final String SISTRA_GESTIB_PROPERTY_BASE = SISTRA_PROPERTY_BASE + "gestib.";
 
     /**
      * 
@@ -280,7 +284,7 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
         try {
 
 
-            List<TramitePersistenteGenerico> tramitesGenericos = new ArrayList<TramitePersistenteGenerico>();
+            List<TramitCarpeta> tramitesGenericos = new ArrayList<TramitCarpeta>();
 
             if (formEstat == null) {
                 throw new Exception(getTraduccio("error.estat.null", locale));
@@ -307,7 +311,7 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
 
             /* SISTRA1 */
             try {
-                List<TramitePersistenteGenerico> tramits = null;
+                List<TramitCarpeta> tramits = null;
                 if (isDevelopment()) {
                     tramits = getTramitsDebug(formDataInici, formDataFi, userData.getAdministrationID(), formEstat,
                             locale, absolutePluginRequestPath);
@@ -337,7 +341,7 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
 
             /* SISTRA2 */
             try {
-                List<TramitePersistenteGenerico> tramits = null;
+                List<TramitCarpeta> tramits = null;
                 if (isDevelopment()) {
                     tramits = obtenerTramitesDebug(userData.getAdministrationID(), formDataInici, formDataFi, formEstat,
                             absolutePluginRequestPath);
@@ -357,17 +361,28 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
                 throw new Exception(msg, e);
             }
 
+            /* GESTIB */
+            try {
+                List<TramitCarpeta> tramits = obtenerTramitesGestib(
+                        userData.getAdministrationID(), formDataInici, formDataFi, formEstat);
+                tramitesGenericos.addAll(tramits);
+                log.info(" Afegits " + tramits.size() + " tramits GESTIB al llistat ...");
+            } catch (Exception e) {
+                final String msg = "GestIB - Error consultant tràmits: " + e.getMessage();
+                log.error(msg, e);
+                throw new Exception(msg, e);
+            }
             // Ordenam tràmits a mostrar
 
-            List<TramitePersistenteGenerico> sortedTramit = new ArrayList<TramitePersistenteGenerico>(
+            List<TramitCarpeta> sortedTramit = new ArrayList<TramitCarpeta>(
                     tramitesGenericos);
 
             sortedTramit = tramitesGenericos.stream()
-                    .sorted(Comparator.comparing(TramitePersistenteGenerico::getFechaInicioDate).reversed())
+                    .sorted(Comparator.comparing(TramitCarpeta::getFechaInicioDate).reversed())
                     .collect(Collectors.toList());
 
-            List<TramitePersistenteGenerico> tramitsPagina = sortedTramit;
-            /*List<TramitePersistenteGenerico> tramitsPagina = new ArrayList<TramitePersistenteGenerico>();
+            List<TramitCarpeta> tramitsPagina = sortedTramit;
+            /*List<TramitCarpeta> tramitsPagina = new ArrayList<TramitCarpeta>();
             int calcul = (pagina * Integer.parseInt(formRegPorPagina)) + Integer.parseInt(formRegPorPagina);
             
             
@@ -434,10 +449,10 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
      * @param fechaInicio
      * @param fechaFin
      * @param documento
-     * @return List<TramitePersistenteGenerico>
+     * @return List<TramitCarpeta>
      * @throws Exception
      */
-    protected List<TramitePersistenteGenerico> getTramits(Date fechaInicio, Date fechaFin, String documento,
+    protected List<TramitCarpeta> getTramits(Date fechaInicio, Date fechaFin, String documento,
             String finalizado, Locale locale, String absolutePluginRequestPath) throws Exception {
 
         BackofficeFacade backofficeFacade = getBackofficeFacade();
@@ -448,7 +463,7 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
         GregorianCalendar hoy = new GregorianCalendar();
         hoy.setTime(fechaFin);
 
-        List<TramitePersistenteGenerico> tramits = new ArrayList<TramitePersistenteGenerico>();
+        List<TramitCarpeta> tramits = new ArrayList<TramitCarpeta>();
 
         // Tramits acabats o inacabats si son del tipus PREREGISTRO o PREENVIO
         {
@@ -499,7 +514,14 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
 
             for (ElementoExpediente item : tramitesAcabados.getElemento()) {
 
-                TramitePersistenteGenerico tpg = new TramitePersistenteGenerico(item, 1);
+                Date data = item.getFecha().toGregorianCalendar().getTime();
+                String tipus = item.getTipo() == null ? null : item.getTipo().name();
+                String numero = item.getTipo() == TipoElementoExpediente.REGISTRO && item.getNumero() != null
+                        ? (String) item.getNumero().getValue()
+                        : "";
+                String id = item.getUrl().substring(item.getUrl().indexOf("tramite=") + 8);
+                TramitCarpeta tpg = new TramitCarpeta(id, item.getDescripcion(), data, data, "SISTRA1",
+                        item.isPendiente(), item.getUrl(), tipus, numero);
 
                 Boolean estaPendent = item.isPendiente();
 
@@ -529,10 +551,13 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
                     DatatypeFactory.newInstance().newXMLGregorianCalendar(inicio),
                     DatatypeFactory.newInstance().newXMLGregorianCalendar(hoy));
 
-            TramitePersistenteGenerico tpg;
+            TramitCarpeta tpg;
 
             for (TramitePersistente tp : tramites.getTramitePersistente()) {
-                tpg = new TramitePersistenteGenerico(tp, 1);
+                tpg = new TramitCarpeta(tp.getIdSesionTramitacion(), tp.getDescripcionTramite(),
+                        tp.getFechaInicio().toGregorianCalendar().getTime(),
+                        tp.getFechaUltimoAcceso().toGregorianCalendar().getTime(),
+                        "SISTRA1", true, tp.getUrlAcceso(), null, "");
                 tramits.add(tpg);
             }
         }
@@ -540,28 +565,25 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
         return tramits;
     }
 
-    private List<TramitePersistenteGenerico> getTramitsDebug(Date formDataInici, Date formDataFi,
+    private List<TramitCarpeta> getTramitsDebug(Date formDataInici, Date formDataFi,
             String administrationID, String finalizado, Locale locale, String absolutePluginRequestPath)
             throws Exception {
 
-        List<TramitePersistenteGenerico> tramits = this.getTramits(formDataInici, formDataFi, administrationID,
+        List<TramitCarpeta> tramits = this.getTramits(formDataInici, formDataFi, administrationID,
                 finalizado, locale, absolutePluginRequestPath);
 
         if (tramits == null || tramits.isEmpty()) {
             log.info(" TRAMITS SISTRA1 NULL o EMPTY: " + tramits);
         } else {
             int x = 1;
-            for (TramitePersistenteGenerico tp : tramits) {
+            for (TramitCarpeta tp : tramits) {
                 log.info(" -------------  TRAMIT [" + x + " ] SISTRA1 -------------------");
-                log.info("tp.getIdSesionTramitacion() => " + tp.getIdSesionTramitacion());
-                log.info("tp.getIdTramite() => " + tp.getIdTramite());
+                log.info("tp.getId() => " + tp.getId());
                 log.info("tp.getUrl() => " + tp.getUrl());
                 log.info("tp.getDescripcionTramite() => " + tp.getDescripcionTramite());
                 log.info("tp.getFechaInicio() => " + tp.getFechaInicio());
                 log.info("tp.isPendiente() => " + tp.isPendiente());
-                log.info("tp.getVersionSistra() => " + tp.getVersionSistra());
-                log.info("tp.getVersionTramite(); => " + tp.getVersionTramite());
-                log.info("tp.getIdioma() => " + tp.getIdioma());
+                log.info("tp.getOrigen() => " + tp.getOrigen());
                 log.info("tp.getTipo() => " + tp.getTipo());
                 log.info("tp.getFechaUltimoAcceso() => " + tp.getFechaUltimoAcceso());
                 if (tp.esRegistrado())
@@ -597,10 +619,10 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
      * @param documento
      * @param fechaInicio
      * @param fechaFin
-     * @return List<TramitePersistenteGenerico>
+     * @return List<TramitCarpeta>
      * @throws Exception
      */
-    public List<TramitePersistenteGenerico> obtenerTramites(String documento, Date fechaInicio, Date fechaFin,
+    public List<TramitCarpeta> obtenerTramites(String documento, Date fechaInicio, Date fechaFin,
             String finalizado, String absolutePluginRequestPath) throws Exception {
 
         Client client = getClientBasicAuthenticator();
@@ -616,13 +638,15 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
                         new GenericType<List<RTramitePersistencia>>() {
                         });
 
-        List<TramitePersistenteGenerico> tramits = new ArrayList<TramitePersistenteGenerico>();
+        List<TramitCarpeta> tramits = new ArrayList<TramitCarpeta>();
 
         for (RTramitePersistencia tp : tramites) {
             if (finalizado.equals("A") || finalizado.equals("N")) {
-                TramitePersistenteGenerico tpg = new TramitePersistenteGenerico(tp, 2);
+                TramitCarpeta tpg = new TramitCarpeta(tp.getIdSesionTramitacion(),
+                        tp.getDescripcionTramite(), tp.getFechaInicio(), tp.getFechaUltimoAcceso(),
+                        "SISTRA2", true, "", null, "");
                 tpg.setUrl(
-                        absolutePluginRequestPath + "/" + OBTENER_TIQUET + "?tramite=" + tpg.getIdSesionTramitacion());
+                        absolutePluginRequestPath + "/" + OBTENER_TIQUET + "?tramite=" + tpg.getId());
                 tramits.add(tpg);
             }
         }
@@ -646,7 +670,9 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
             for (RTramiteFinalizado tf : tramitesFinalizados) {
                 //        		if ((finalizado.equals("A") || finalizado.equals("R"))) {
                 if ((finalizado.equals("A") || finalizado.equals("S"))) {
-                    TramitePersistenteGenerico tpg = new TramitePersistenteGenerico(tf, 2);
+                    TramitCarpeta tpg = new TramitCarpeta(tf.getIdSesionTramitacion(),
+                            tf.getDescripcionTramite(), tf.getFechaFin(), tf.getFechaFin(),
+                            "SISTRA2", false, "", null, tf.getNumeroRegistro());
                     tpg.setUrl(tpg.getNumero());
                     tramits.add(tpg);
                 }
@@ -656,32 +682,27 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
         return tramits;
     }
 
-    private List<TramitePersistenteGenerico> obtenerTramitesDebug(String documento, Date fechaInicio, Date fechaFin,
+    private List<TramitCarpeta> obtenerTramitesDebug(String documento, Date fechaInicio, Date fechaFin,
             String finalizado, String absolutePluginRequestPath) throws Exception {
 
-        List<TramitePersistenteGenerico> tramits = this.obtenerTramites(documento, fechaInicio, fechaFin, finalizado,
+        List<TramitCarpeta> tramits = this.obtenerTramites(documento, fechaInicio, fechaFin, finalizado,
                 absolutePluginRequestPath);
 
         if (tramits == null || tramits.isEmpty()) {
-            tramits = new ArrayList<TramitePersistenteGenerico>();
+            tramits = new ArrayList<TramitCarpeta>();
             log.info("SISTRA2 TRAMITES NULL o EMPTY: " + tramits);
         } else {
-            int x = 1;
-            /*for (TramitePersistenteGenerico tp : tramits) {
+            /*for (TramitCarpeta tp : tramits) {
                 log.info(" -------------  TRAMITE [" + x + " ] SISTRA 2-------------------");
-                log.info("tp.getIdTramite() => " + tp.getIdTramite());
+                log.info("tp.getId() => " + tp.getId());
                 log.info("tp.getDescripcionTramite() => " + tp.getDescripcionTramite());
-                log.info("tp.getVersionTramite(); => " + tp.getVersionTramite());
-                log.info("tp.getIdioma() => " + tp.getIdioma());
                 log.info("tp.getFechaInicio() => " + tp.getFechaInicio());
                 log.info("tp.getFechaUltimoAcceso() => " + tp.getFechaUltimoAcceso());
-                log.info("tp.getIdSesionTramitacion() => " + tp.getIdSesionTramitacion());
                 log.info("tp.getTipo() => " + tp.getTipo());
-                log.info("tp.getVersionSistra() => " + tp.getVersionSistra());
+                log.info("tp.getOrigen() => " + tp.getOrigen());
                 log.info("tp.getUrl() => " + tp.getUrl());
                 log.info("tp.isPendiente() => " + tp.isPendiente());
                 log.info("tp.getNumero() => " + tp.getNumero());
-                x++;
             }*/
         }
         return tramits;
@@ -821,6 +842,48 @@ public class SistraCarpetaFrontPlugin extends RegwebDetallComponent {
         }
 
         return url;
+    }
+
+    private List<TramitCarpeta> obtenerTramitesGestib(String nif, Date fechaInicio, Date fechaFin,
+            String finalizado) throws Exception {
+        String basePath = getProperty(SISTRA_GESTIB_PROPERTY_BASE + "url", null);
+        if (basePath == null || basePath.trim().isEmpty()) {
+            log.warn("GestIB no configurat; no s'afegeixen tràmits. Configureu "
+                    + SISTRA_GESTIB_PROPERTY_BASE + "url per habilitar la consulta.");
+            return new ArrayList<TramitCarpeta>();
+        }
+
+        Client client = ClientBuilder.newClient()
+                .register(new BasicAuthenticator(
+                        getPropertyRequired(SISTRA_GESTIB_PROPERTY_BASE + "user"),
+                        getPropertyRequired(SISTRA_GESTIB_PROPERTY_BASE + "pass")))
+                .register(EntityLoggingFilter.class)
+                .register(JsonbConfigurator.class);
+        try {
+            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+            GestibApi api = new GestibApi(client, basePath);
+            List<TramitGestib> response = api.consultarTramits(nif, dateFormat.format(fechaInicio),
+                    dateFormat.format(fechaFin), finalizado);
+            if (response == null) {
+                throw new IllegalStateException("La resposta de GestIB és nul·la.");
+            }
+
+            List<TramitCarpeta> tramits = new ArrayList<TramitCarpeta>();
+            for (TramitGestib tramit : response) {
+                if (tramit.getDataInici() == null || tramit.getDataUltimAcces() == null) {
+                    throw new IllegalStateException("El tràmit GestIB " + tramit.getId()
+                            + " no inclou les dates obligatòries.");
+                }
+
+                tramits.add(new TramitCarpeta(tramit.getId(), tramit.getDescripcio(),
+                        tramit.getDataInici(), tramit.getDataUltimAcces(), "GESTIB",
+                        Boolean.TRUE.equals(tramit.getPendent()), tramit.getUrl(), null,
+                        tramit.getNumeroRegistre()));
+            }
+            return tramits;
+        } finally {
+            client.close();
+        }
     }
 
     /**

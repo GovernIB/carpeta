@@ -93,6 +93,12 @@
             <version>${pluginsib.utils.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.8.2</version>
+            <scope>test</scope>
+        </dependency>
 
     </dependencies>
 
@@ -159,6 +165,22 @@
                             <resourcePackages>
                                 <package>es.caib.carpeta.api.externa.config</package>
                                 <package>es.caib.carpeta.api.externa.secure.echo</package>
+                            </resourcePackages>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>openapi4</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>resolve</goal>
+                        </goals>
+                        <configuration>
+                            <contextId>GestIB</contextId>
+                            <outputFileName>openapi_gestib</outputFileName>
+                            <resourcePackages>
+                                <package>es.caib.carpeta.api.externa.config</package>
+                                <package>es.caib.carpeta.api.externa.secure.gestib</package>
                             </resourcePackages>
                         </configuration>
                     </execution>

@@ -415,6 +415,7 @@
         <module>carpeta-api-externa</module>
 
         <module>carpeta-api-externa-client-certificats-v1</module>
+        <module>carpeta-api-externa-client-gestib</module>
         <module>carpeta-api-interna</module>
 
         <module>carpeta-api-interna-client-mobilenotification-v1</module>
